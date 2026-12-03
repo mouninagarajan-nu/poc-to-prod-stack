@@ -1,0 +1,19 @@
+packages:
+  - apps/*
+  - packages/*
+  - packages/adapters/*
+
+# Supply-chain safety while staying current: never install a version younger than 3 days.
+# Most malicious or broken releases are caught and pulled within hours. (Verified on pnpm 12.26.)
+# Build scripts are opt-in (supply-chain safety). esbuild ships prebuilt binaries; its postinstall is not needed.
+allowBuilds:
+  esbuild: false
+minimumReleaseAge: 4320
+minimumReleaseAgeExclude:
+  - '@nulogic/*'
+
+# eslint-config-next bundles plugins (jsx-a11y, react, import) whose peer range stops at ESLint 9.
+# Verified working on ESLint 10 (rules fire correctly), so we accept it. Remove when they update.
+peerDependencyRules:
+  allowedVersions:
+    eslint: '10'

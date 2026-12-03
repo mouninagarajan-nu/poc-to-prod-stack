@@ -1,0 +1,20 @@
+{
+  "name": "@nulogic/config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tsconfig/base.json": "./tsconfig/base.json",
+    "./tsconfig/nextjs.json": "./tsconfig/nextjs.json",
+    "./eslint/base": "./eslint/base.mjs",
+    "./eslint/next": "./eslint/next.mjs"
+  },
+  "dependencies": {
+    "eslint-config-next": "^16.4.6",
+    "globals": "^17.14.0",
+    "typescript-eslint": "^8.74.0"
+  },
+  "peerDependencies": {
+    "eslint": "^10.16.0"
+  }
+}

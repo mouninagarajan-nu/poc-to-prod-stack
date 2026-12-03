@@ -1,0 +1,68 @@
+name: Stack freshness
+
+# Weekly safety net on top of Renovate:
+#  1. versions-check: fails if anything is a major behind, on a pre-release, or Node isn't the Active LTS
+#  2. latest-canary:  upgrades EVERYTHING to latest in CI and runs the full suite (early warning, never merged)
+#  3. security:       dependency audit
+on:
+  schedule:
+    - cron: '17 3 * * 1' # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  versions-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6 # reads "packageManager" from package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/versions-check.mjs
+      - name: Open an issue when the stack falls behind
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --label stack-freshness \
+            --title "Stack freshness check failed ($(date +%F))" \
+            --body "The weekly freshness check found majors behind, a pre-release, an expired exception or a Node.js LTS problem. Report: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+  latest-canary:
+    name: Everything at latest (early warning)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Exclusions = blockedMajors in versions-policy.json. Still honours minimumReleaseAge.
+      - run: pnpm update --recursive --latest '!typescript'
+      - run: pnpm turbo run typecheck lint test build
+      - name: Open an issue when latest versions break the build
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --label deps-canary \
+            --title "Latest-versions canary failed ($(date +%F))" \
+            --body "Upgrading every dependency to its latest release breaks typecheck, lint, tests or build. Fix before Renovate's major PRs land. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --audit-level high

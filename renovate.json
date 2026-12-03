@@ -1,0 +1,138 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "NULogic POC stack: keep every dependency current, safely. Patch/minor auto-merge on green CI, majors get their own PR.",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommits",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "timezone": "UTC",
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "prConcurrentLimit": 10,
+  "rangeStrategy": "bump",
+  "postUpdateOptions": ["pnpmDedupe"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "schedule": ["before 6am on monday"]
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": ["at any time"],
+    "minimumReleaseAge": null,
+    "labels": ["security"]
+  },
+  "osvVulnerabilityAlerts": true,
+  "packageRules": [
+    {
+      "description": "Safe updates merge themselves when CI is green (not for 0.x packages, where minors can break)",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "matchCurrentVersion": "!/^0/",
+      "automerge": true
+    },
+    {
+      "description": "Majors: one PR each, never auto-merged, labelled for the monthly upgrade review",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": ["major-upgrade"]
+    },
+    {
+      "groupName": "Next.js + React",
+      "matchPackageNames": [
+        "next",
+        "eslint-config-next",
+        "@next/**",
+        "react",
+        "react-dom",
+        "@types/react",
+        "@types/react-dom",
+        "babel-plugin-react-compiler"
+      ]
+    },
+    {
+      "groupName": "Tailwind",
+      "matchPackageNames": [
+        "tailwindcss",
+        "@tailwindcss/**",
+        "prettier-plugin-tailwindcss",
+        "tailwind-merge",
+        "tw-animate-css"
+      ]
+    },
+    {
+      "groupName": "UI kit",
+      "matchPackageNames": [
+        "radix-ui",
+        "@radix-ui/**",
+        "shadcn",
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "sonner",
+        "next-themes"
+      ]
+    },
+    {
+      "groupName": "Drizzle",
+      "matchPackageNames": ["drizzle-orm", "drizzle-kit"]
+    },
+    {
+      "groupName": "Lint and format",
+      "matchPackageNames": [
+        "eslint",
+        "typescript-eslint",
+        "@typescript-eslint/**",
+        "eslint-plugin-*",
+        "dependency-cruiser",
+        "knip",
+        "prettier"
+      ]
+    },
+    {
+      "groupName": "Testing",
+      "matchPackageNames": [
+        "vitest",
+        "@vitest/**",
+        "vite",
+        "@vitejs/**",
+        "@testing-library/**",
+        "jsdom",
+        "@playwright/test",
+        "@axe-core/**",
+        "msw",
+        "testcontainers",
+        "@testcontainers/**",
+        "@electric-sql/pglite",
+        "@lhci/cli"
+      ]
+    },
+    {
+      "description": "TypeScript majors wait for approval: typescript-eslint must support them first (see versions-policy.json)",
+      "matchPackageNames": ["typescript"],
+      "matchUpdateTypes": ["major", "minor"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Node.js runtime: .nvmrc, engines and @types/node move together, LTS lines only (Renovate's node versioning)",
+      "groupName": "Node.js runtime",
+      "matchDepNames": ["node", "@types/node"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Postgres majors follow Neon's default version: approve manually",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["postgres"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "groupName": "GitHub Actions",
+      "matchManagers": ["github-actions"],
+      "automerge": true
+    }
+  ]
+}

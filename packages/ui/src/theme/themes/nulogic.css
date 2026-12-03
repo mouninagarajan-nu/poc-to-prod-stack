@@ -1,0 +1,100 @@
+/* ==========================================================================
+   NULogic theme (light + dark). Default theme for all demos.
+   Brand: Lapis Blue #050766, Red-Orange #E62A32, Purple #8939A1,
+          Dark Teal #133E49, Near-White #F4F5F6.
+   ========================================================================== */
+
+/* ---------- Light ---------- */
+:root[data-theme='nulogic'] {
+  /* Required base tokens */
+  --background: #f4f5f6; /* near-white page */
+  --surface: #ffffff; /* cards */
+  --surface-raised: #ffffff; /* menus, sticky bars (+ shadow) */
+  --foreground: #133e49; /* dark teal body text */
+  --foreground-subtle: #2f4f58;
+  --muted-foreground: #565c70;
+  --primary: #050766; /* lapis blue */
+  --primary-hover: #1b1f7a;
+  --primary-foreground: #ffffff;
+  --success: #15803d;
+  --warning: #b45309;
+  --info: #1d4ed8;
+  --danger: #b42318; /* crimson: kept distinct from the brand red CTA */
+
+  /* Brand roles split from primary */
+  --heading: #050766;
+  --accent: #8939a1; /* purple: badges, selected tabs, accents */
+  --accent-foreground: #ffffff;
+  --link: #8939a1;
+  --link-hover: #6e2c82;
+  --highlight: #e62a32; /* decorative emphasis (not for text) */
+  --ring: #8939a1;
+  --brand: #d3222a; /* CTA red: #E62A32 deepened to pass 4.5:1 with white */
+  --brand-foreground: #ffffff;
+  --brand-gradient: linear-gradient(135deg, #d42f7b, #e8623a);
+
+  /* Navigation: signature lapis sidebar */
+  --sidebar: #050766;
+  --sidebar-foreground: #ffffff;
+  --sidebar-muted-foreground: #b4b6d3;
+  --sidebar-active: #1b1f7a;
+  --sidebar-active-foreground: #ffffff;
+  --sidebar-border: #1b1f7a;
+  --header: #ffffff;
+
+  --inverse: #050766;
+  --inverse-foreground: #ffffff;
+
+  --chart-1: #050766;
+  --chart-2: #e62a32;
+  --chart-3: #8939a1;
+  --chart-4: #3e616a;
+  --chart-5: #ee777c;
+
+  --typeface-heading: var(--font-montserrat), 'Montserrat', ui-sans-serif, sans-serif;
+  --typeface-body: var(--font-open-sans), 'Open Sans', ui-sans-serif, sans-serif;
+}
+
+/* ---------- Dark ---------- */
+:root[data-theme='nulogic'].dark {
+  --background: #080a2e;
+  --surface: #10133d;
+  --surface-raised: #171b4a;
+  --foreground: #f4f5f6;
+  --foreground-subtle: #d2d4e6;
+  --muted-foreground: #a9abc9;
+  --primary: #a5a8f2;
+  --primary-hover: #c3c5f7;
+  --primary-foreground: #050766;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --info: #60a5fa;
+  --danger: #f2666c;
+
+  --heading: #ffffff;
+  --accent: #c9a3d6;
+  --accent-foreground: #080a2e;
+  --link: #c9a3d6;
+  --link-hover: #e0c8e8;
+  --highlight: #ee777c;
+  --ring: #c9a3d6;
+  --brand: #d3222a;
+  --brand-foreground: #ffffff;
+
+  --sidebar: #05061f;
+  --sidebar-foreground: #f4f5f6;
+  --sidebar-muted-foreground: #a9abc9;
+  --sidebar-active: #1b1f4e;
+  --sidebar-active-foreground: #ffffff;
+  --sidebar-border: #1b1f4e;
+  --header: #080a2e;
+
+  --inverse: #f4f5f6;
+  --inverse-foreground: #080a2e;
+
+  --chart-1: #a5a8f2;
+  --chart-2: #ee777c;
+  --chart-3: #c9a3d6;
+  --chart-4: #6fa3ae;
+  --chart-5: #f4b183;
+}

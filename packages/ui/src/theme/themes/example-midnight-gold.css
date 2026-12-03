@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Example theme: "Midnight Gold" (dark-only).
+   Shows the pattern: set the base tokens, override only what differs
+   from the contract defaults.
+   ========================================================================== */
+:root[data-theme='midnight-gold'] {
+  /* --- Required base tokens --- */
+  --background: #0e1012; /* ink */
+  --surface: #151a22; /* midnight */
+  --surface-raised: #151613; /* charcoal */
+  --foreground: #ffffff;
+  --foreground-subtle: #d6d6d6;
+  --muted-foreground: #989898;
+  --primary: #e8b758; /* gold */
+  --primary-hover: #f2d596;
+  --primary-foreground: #0e1012;
+  --success: #5cc98a;
+  --warning: #f5873a; /* orange, so it never looks like a gold button */
+  --info: #7fb2f0;
+  --danger: #f25c5c;
+
+  /* --- Overrides (everything else falls back to the contract) --- */
+  --secondary-foreground: #ffffff;
+  --secondary-border: #6e737b;
+  --subtle-fill: #1c222c;
+  --subtle-fill-strong: #2a313d;
+  --inverse: #ffffff;
+  --inverse-foreground: #0e1012;
+  --dialog: #151a22;
+  --paper: #ffffff; /* API docs stay light */
+  --overlay: rgb(0 0 0 / 0.6);
+  --media: #000000;
+
+  /* highlight, link, accent, ring, accent-ink → all = primary (contract default)
+     accent-foreground, on-accent             → = primary-foreground (contract default)
+     border, input                            → foreground at low opacity (contract default) */
+
+  --shadow-color: rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}

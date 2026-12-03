@@ -1,0 +1,16 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "globalEnv": ["NODE_ENV", "APP_ENV"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"],
+      "env": ["DATABASE_URL", "DATABASE_DRIVER", "AUTH_ADAPTER", "AUTH_SECRET", "DEMO_MODE", "NEXT_PUBLIC_*"]
+    },
+    "typecheck": { "dependsOn": ["^typecheck"] },
+    "lint": {},
+    "test": { "outputs": ["coverage/**"] },
+    "dev": { "cache": false, "persistent": true }
+  }
+}

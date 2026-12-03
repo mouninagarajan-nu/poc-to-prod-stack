@@ -1,0 +1,13 @@
+# Optional: real Postgres locally. Default local dev uses PGlite (zero setup).
+# Use with DATABASE_DRIVER=pg and DATABASE_URL=postgres://app:app@localhost:5432/app
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    ports: ['5432:5432']
+    volumes: ['pgdata:/var/lib/postgresql']
+volumes:
+  pgdata:

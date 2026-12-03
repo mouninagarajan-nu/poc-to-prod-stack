@@ -1,0 +1,15 @@
+{
+  "$comment": "Documented exceptions to 'stay on the latest major'. Every exception needs a reason and a reviewBy date. After reviewBy, scripts/versions-check.mjs fails again so the exception is re-examined.",
+  "blockedMajors": {
+    "typescript": {
+      "allowedMajor": 6,
+      "reason": "typescript-eslint and eslint-config-next support TypeScript <6.1; TS 7 crashes ESLint at load (verified 2026-12-03).",
+      "reviewBy": "2027-03-01"
+    }
+  },
+  "node": {
+    "eolWarningDays": 90,
+    "requireActiveLts": true
+  },
+  "allowPrerelease": false
+}

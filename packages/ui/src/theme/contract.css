@@ -1,0 +1,189 @@
+/* ==========================================================================
+   THEME CONTRACT: every CSS variable a component may use.
+
+   How it works
+   - A theme file (themes/*.css) sets the 13 REQUIRED base tokens below.
+   - Everything else here has a DEFAULT derived from those base tokens.
+   - A theme may override ANY token (e.g. give --link its own color).
+   - Components use tokens through Tailwind classes (see tokens.css),
+     never raw colors.
+
+   REQUIRED base tokens (each theme, each mode):
+     --background  --surface  --surface-raised
+     --foreground  --foreground-subtle  --muted-foreground
+     --primary  --primary-hover  --primary-foreground
+     --success  --warning  --info  --danger
+   ========================================================================== */
+
+:root {
+  /* ---------- Surfaces ---------------------------------------------------- */
+  --surface-sunken: color-mix(in oklab, var(--background), var(--foreground) 4%); /* wells, code blocks */
+  --dialog: var(--surface-raised); /* modals, popovers, menus */
+  --dialog-foreground: var(--foreground);
+  --overlay: rgb(0 0 0 / 0.6); /* modal backdrop */
+  --media: #000000; /* video / image letterbox */
+  --inverse: var(--foreground); /* tooltips, snackbars */
+  --inverse-foreground: var(--background);
+
+  /* Paper: a reading surface that stays light even in dark themes
+     (API docs, print/PDF previews, email previews). */
+  --paper: #ffffff;
+  --paper-foreground: #16181d;
+  --paper-muted-foreground: #5b6170;
+  --paper-border: #e3e5ea;
+  --paper-link: #1d4ed8;
+
+  /* ---------- Text -------------------------------------------------------- */
+  --heading: var(--foreground);
+  --placeholder: var(--muted-foreground);
+  --disabled-foreground: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+
+  /* ---------- Primary + accent roles --------------------------------------
+     Many roles share the primary color by default. Each one is a separate
+     token so a theme can split them later without touching components. */
+  --primary-active: var(--primary-hover);
+  --highlight: var(--primary); /* emphasis marks, active indicators */
+  --link: var(--primary);
+  --link-hover: var(--primary-hover);
+  --accent: var(--primary); /* badges, accent bars, selected tabs */
+  --accent-foreground: var(--primary-foreground); /* text ON an accent fill */
+  --accent-ink: var(--accent); /* accent used AS text on background */
+  --on-accent: var(--accent-foreground);
+  --ring: var(--primary); /* focus ring */
+  --ring-offset: var(--background);
+  --selection: color-mix(in oklab, var(--primary) 30%, transparent);
+
+  /* Brand CTA: marketing / hero buttons (can differ from in-app primary) */
+  --brand: var(--primary);
+  --brand-foreground: var(--primary-foreground);
+  --brand-gradient: linear-gradient(135deg, var(--primary), var(--accent));
+
+  /* ---------- Secondary (outlined) actions -------------------------------- */
+  --secondary: transparent;
+  --secondary-hover: var(--subtle-fill);
+  --secondary-foreground: var(--foreground);
+  --secondary-border: color-mix(in oklab, var(--foreground) 60%, var(--background));
+
+  /* ---------- Neutral fills (hover, selected, chips) ----------------------- */
+  --subtle-fill: color-mix(in oklab, var(--background), var(--foreground) 7%);
+  --subtle-fill-strong: color-mix(in oklab, var(--background), var(--foreground) 14%);
+
+  /* ---------- Lines -------------------------------------------------------- */
+  --border: color-mix(in oklab, var(--foreground) 12%, transparent); /* dividers, cards */
+  --border-strong: color-mix(in oklab, var(--foreground) 24%, transparent);
+  /* Form field borders need >= 3:1 contrast (WCAG 1.4.11), so stronger than --border */
+  --input: color-mix(in oklab, var(--foreground) 62%, transparent);
+
+  /* ---------- Status ------------------------------------------------------
+     -foreground: text ON the solid color
+     -subtle:     tinted background for alerts / badges
+     -ink:        the status color used AS text on the page background */
+  --success-foreground: var(--background);
+  --success-subtle: color-mix(in oklab, var(--background), var(--success) 14%);
+  --success-ink: var(--success);
+  --warning-foreground: var(--background);
+  --warning-subtle: color-mix(in oklab, var(--background), var(--warning) 14%);
+  --warning-ink: var(--warning);
+  --info-foreground: var(--background);
+  --info-subtle: color-mix(in oklab, var(--background), var(--info) 14%);
+  --info-ink: var(--info);
+  --danger-foreground: var(--background);
+  --danger-hover: color-mix(in oklab, var(--danger), var(--foreground) 15%);
+  --danger-subtle: color-mix(in oklab, var(--background), var(--danger) 14%);
+  --danger-ink: var(--danger);
+
+  /* ---------- Data visualisation ------------------------------------------ */
+  --chart-1: var(--primary);
+  --chart-2: var(--info);
+  --chart-3: var(--success);
+  --chart-4: var(--warning);
+  --chart-5: var(--danger);
+  --chart-grid: var(--border);
+  --chart-axis: var(--muted-foreground);
+
+  /* ---------- Navigation --------------------------------------------------- */
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-muted-foreground: var(--muted-foreground);
+  --sidebar-active: var(--subtle-fill-strong);
+  --sidebar-active-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --header: var(--background);
+  --header-foreground: var(--foreground);
+
+  /* ---------- Elevation ---------------------------------------------------- */
+  --shadow-color: rgb(16 24 40 / 0.08);
+  --elevation-sm: 0 1px 2px var(--shadow-color);
+  --elevation-md: 0 4px 12px var(--shadow-color);
+  --elevation-lg: 0 12px 32px var(--shadow-color);
+
+  /* ---------- Shape, type, motion ----------------------------------------- */
+  --radius: 0.5rem;
+  --typeface-heading: var(--typeface-body);
+  --typeface-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --typeface-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --motion-fast: 120ms;
+  --motion-normal: 200ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- shadcn/ui compatibility aliases -----------------------------
+     shadcn components expect these names. Our own code uses the tokens
+     above. NOTE: shadcn uses `bg-accent` for menu-item hover; in our
+     pattern accent is a brand color, so our copies of shadcn components
+     use `bg-subtle-fill` for hover instead (one-time change). */
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--dialog);
+  --popover-foreground: var(--dialog-foreground);
+  --muted: var(--subtle-fill);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--danger-foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--sidebar-active);
+  --sidebar-accent-foreground: var(--sidebar-active-foreground);
+  --sidebar-ring: var(--ring);
+
+  color-scheme: light;
+}
+
+:root.dark {
+  --shadow-color: rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+/* Radius presets (data-radius on <html>) */
+:root[data-radius='none'] {
+  --radius: 0;
+}
+:root[data-radius='sm'] {
+  --radius: 0.25rem;
+}
+:root[data-radius='md'] {
+  --radius: 0.5rem;
+}
+:root[data-radius='lg'] {
+  --radius: 0.875rem;
+}
+
+/* Paper scope: wrap a region in data-surface="paper" to keep it light
+   inside a dark theme. Tokens are re-pointed for everything inside. */
+[data-surface='paper'] {
+  --background: var(--paper);
+  --surface: var(--paper);
+  --surface-raised: var(--paper);
+  --foreground: var(--paper-foreground);
+  --foreground-subtle: var(--paper-foreground);
+  --muted-foreground: var(--paper-muted-foreground);
+  --heading: var(--paper-foreground);
+  --border: var(--paper-border);
+  --link: var(--paper-link);
+  --subtle-fill: color-mix(in oklab, var(--paper), var(--paper-foreground) 5%);
+  color-scheme: light;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+::selection {
+  background-color: var(--selection);
+}
